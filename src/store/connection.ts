@@ -9,6 +9,7 @@ export enum AuthType {
   none = 'none',
   basicAuth = 'basicAuth',
   apiKey = 'apiKey',
+  clientCert = 'clientCert',
   awsIAM = 'awsIAM'
 }
 
@@ -42,6 +43,10 @@ export type ElasticsearchClusterAuth =
   | {
       authType: AuthType.apiKey
       authData: { apiKey: string }
+    }
+  | {
+      authType: AuthType.clientCert
+      authData: { certificate: string; privateKey: string }
     }
   | {
       authType: AuthType.awsIAM
@@ -137,6 +142,17 @@ const cleanupClusterAuth = (cluster: ElasticsearchCluster): ElasticsearchCluster
           authType: AuthType.apiKey,
           authData: {
             apiKey: cluster.auth.authData.apiKey
+          }
+        }
+      }
+      case AuthType.clientCert:
+      return {
+        ...cluster,
+        auth: {
+          authType: AuthType.clientCert,
+          authData: {
+            certificate: cluster.auth.authData.certificate,
+            privateKey: cluster.auth.authData.privateKey
           }
         }
       }

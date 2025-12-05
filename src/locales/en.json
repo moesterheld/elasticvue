@@ -528,6 +528,18 @@
         "api_key": {
           "label": "Encoded API key"
         },
+        "certificate": {
+          "label": "Certificate"
+        },
+        "private_key": {
+          "label": "Private key"
+        },
+        "client_certificate": {
+          "warning": "Do not use for production servers. If you want to use client certificate authentication with production servers, please set CLIENT_CERT_PATH and PRIVATE_KEY_PATH environment variables and use 'No Authorization' to avoid leaking certificate/private key."
+        },
+        "private_key_password": {
+          "label": "Private key password (optional)"
+        },
         "uri": {
           "label": "Uri"
         },

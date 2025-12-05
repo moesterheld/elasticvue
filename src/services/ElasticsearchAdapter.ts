@@ -21,6 +21,8 @@ export default class ElasticsearchAdapter {
   uri: string
   awsClient: AwsClient | null
   authHeader?: string
+  clientCertificate?: string
+  privateKey?: string
 
   constructor({ uri, auth }: ElasticsearchClusterConnection) {
     this.uri = addTrailingSlash(uri)
@@ -33,6 +35,9 @@ export default class ElasticsearchAdapter {
         region: auth.authData.region,
         service: 'es'
       })
+    } else if (auth.authType === AuthType.clientCert) {
+      this.clientCertificate = auth.authData.certificate
+      this.privateKey = auth.authData.privateKey
     }
 
     this.authHeader = clusterAuthHeader(auth)
@@ -348,6 +353,11 @@ export default class ElasticsearchAdapter {
     if (this.authHeader) {
       // @ts-expect-error header definition
       options.headers['Authorization'] = this.authHeader
+    } else if (this.clientCertificate) {
+      // @ts-expect-error header definition
+      options.headers['X-Client-Certificate'] = this.clientCertificate
+      // @ts-expect-error header definition
+      options.headers['X-Private-Key'] = this.privateKey
     } else if (this.awsClient) {
       const signed = await this.awsClient.sign(url.toString(), options)
       options.headers = {} as HeadersInit

@@ -66,6 +66,33 @@
       </div>
     </div>
 
+    <div v-if="cluster.auth.authType === AuthType.clientCert" class="row q-mb-md">
+      <div class="col">
+        <custom-input
+          v-model="cluster.auth.authData.certificate"
+          autocomplete="off"
+          type="textarea"
+          outlined
+          :rules="[required]"
+          :label="t('setup.test_and_connect.form.certificate.label')"
+          class="q-mb-md"
+        />
+        <custom-input
+          v-model="cluster.auth.authData.privateKey"
+          autocomplete="off"
+          type="textarea"
+          outlined
+          :rules="[required]"
+          :label="t('setup.test_and_connect.form.private_key.label')"
+          class="q-mb-md"
+        />
+        <q-banner class="border-warning bg-warning">
+          <div class="row justify-center"><q-icon name="warning"/>Warning<q-icon name="warning"/></div>
+          <div class="col">{{ t('setup.test_and_connect.form.client_certificate.warning') }}</div>
+        </q-banner>
+      </div>
+    </div>
+
     <div v-if="cluster.auth.authType === AuthType.awsIAM">
       <custom-input
         v-model="cluster.auth.authData.accessKeyId"
@@ -140,6 +167,7 @@ const authorizationTypes = [
   { value: AuthType.none, label: 'No authorization' },
   { value: AuthType.basicAuth, label: 'Basic auth' },
   { value: AuthType.apiKey, label: 'API key' },
+  ...(buildConfig.tauri ? [{ value: AuthType.clientCert, label: 'Client Certificate' }] : []),
   { value: AuthType.awsIAM, label: 'AWS IAM' }
 ]
 
